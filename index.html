@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CH04 Urologic Ultrasonography Clickable Quiz</title>
+<style>
+:root {
+    --eau-navy:#003b70; --eau-blue:#005ea8; --eau-teal:#00a3ad;
+    --eau-light:#eaf7fb; --eau-soft:#f3fbfd; --ink:#1b1f23;
+    --muted:#5f6b7a; --line:#d5e5ef; --green:#198754; --red:#c62828; --gold:#f6c343;
+}
+* { box-sizing:border-box; }
+body {
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    background:linear-gradient(180deg,#f5fbff 0%,#eef5f9 100%);
+    margin:0; color:var(--ink); font-size:11px;
+}
+header {
+    background:linear-gradient(135deg,var(--eau-navy),var(--eau-blue),var(--eau-teal));
+    color:white; padding:12px 22px; position:sticky; top:0; z-index:20;
+    box-shadow:0 3px 12px rgba(0,0,0,.18);
+}
+h1 { margin:0; font-size:18px; letter-spacing:.2px; }
+#stats { margin-top:6px; font-size:11px; opacity:.95; }
+.controls {
+    padding:8px 22px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line);
+    position:sticky; top:58px; z-index:19; display:flex; gap:7px; align-items:center; flex-wrap:wrap;
+}
+button,select,input[type="text"] {
+    font-size:10.5px; padding:6px 8px; border-radius:8px; border:1px solid #aac4d3; background:white;
+}
+button { cursor:pointer; }
+button.primary { background:var(--eau-blue); color:white; border-color:var(--eau-blue); }
+button.teal { background:var(--eau-teal); color:white; border-color:var(--eau-teal); }
+.container { max-width:1120px; margin:16px auto; padding:0 12px; }
+.card {
+    background:white; border-radius:13px; box-shadow:0 5px 18px rgba(0,38,77,.10);
+    margin-bottom:12px; border:1px solid var(--line); overflow:hidden;
+}
+.card-head {
+    background:linear-gradient(90deg,var(--eau-navy),var(--eau-blue)); color:white;
+    padding:7px 10px; display:flex; justify-content:space-between; gap:10px; align-items:center;
+}
+.meta { font-size:11px; font-weight:700; }
+.badge { display:inline-block; background:rgba(255,255,255,.18); padding:2px 7px; border-radius:999px; font-size:9.8px; margin-left:5px; }
+.card-body { padding:10px 12px 12px; }
+.stem { font-size:11.5px; line-height:1.38; white-space:pre-wrap; margin-bottom:8px; }
+.question-images, .rationale-images {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:8px; margin:10px 0;
+}
+.qimg-wrap, .rimg-wrap { background:#f8fbfd; border:1px solid var(--line); border-radius:10px; padding:6px; text-align:center; }
+.qimg, .rimg { max-width:100%; max-height:430px; border-radius:7px; object-fit:contain; }
+.choice {
+    display:block; margin:6px 0; padding:6px 8px; border:1px solid #d6e5ee;
+    border-radius:9px; background:#fbfdff; line-height:1.32;
+}
+.choice:hover { background:var(--eau-light); }
+.correct { background:#e5f7ec!important; border-color:var(--green)!important; }
+.wrong { background:#ffe7e7!important; border-color:var(--red)!important; }
+.answer-box {
+    display:none; margin-top:10px; padding:8px 10px; background:#e5f7ec;
+    border-left:5px solid var(--green); border-radius:8px; font-size:11px;
+}
+.rationale { display:none; margin-top:10px; }
+.rat-section {
+    padding:10px; background:#fff9e8; border-left:5px solid var(--gold); border-radius:9px;
+    white-space:pre-wrap; line-height:1.35; font-size:10.8px;
+}
+.ref-panel {
+    margin-top:10px; border:1px solid #b9dce8; border-radius:12px; overflow:hidden; background:var(--eau-soft);
+}
+.ref-title {
+    background:linear-gradient(90deg,var(--eau-blue),var(--eau-teal)); color:white;
+    padding:8px 10px; font-weight:800; font-size:11px;
+}
+.small { font-size:9.8px; color:#eaf7fb; }
+.footer { text-align:center; color:var(--muted); padding:22px; font-size:10.5px; }
+@media print {
+    header,.controls,button { display:none!important; }
+    body { background:white; font-size:9.8px; }
+    .card { break-inside:avoid; box-shadow:none; }
+    .rationale,.answer-box { display:block!important; }
+}
+
+.summary-card {
+    background:white;
+    border-radius:13px;
+    box-shadow:0 5px 18px rgba(0,38,77,.10);
+    margin-bottom:18px;
+    border:1px solid var(--line);
+    overflow:hidden;
+}
+.summary-head {
+    background:linear-gradient(90deg,var(--eau-navy),var(--eau-teal));
+    color:white;
+    padding:9px 12px;
+    font-size:13px;
+    font-weight:800;
+}
+.summary-body {
+    padding:14px 16px 18px;
+}
+.summary-heading {
+    background:#eaf7fb;
+    border-left:6px solid var(--eau-teal);
+    border-radius:9px;
+    padding:10px 12px;
+    margin:10px 0;
+    font-size:13px;
+    font-weight:800;
+    color:var(--eau-navy);
+}
+.summary-text {
+    background:#fbfdff;
+    border:1px solid #d6e5ee;
+    border-radius:9px;
+    padding:10px 12px;
+    margin:8px 0;
+    line-height:1.45;
+    font-size:11px;
+}
+.summary-img-wrap {
+    background:#f8fbfd;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:7px;
+    margin:10px 0;
+    text-align:center;
+}
+.summary-img {
+    max-width:100%;
+    max-height:650px;
+    border-radius:7px;
+    object-fit:contain;
+}
+
+</style>
+</head>
+<body>
+<header>
+<h1>CH04 Urologic Ultrasonography Clickable Quiz</h1>
+<div id="stats">Loading...</div>
+</header>
+
+<div class="controls">
+<select id="filterSelect" onchange="render()"><option value="ALL">All questions</option></select>
+<input type="text" id="searchBox" placeholder="Search question/topic..." oninput="render()" style="min-width:230px;">
+<button class="primary" onclick="scrollToUnanswered()">Next unanswered</button>
+<button onclick="showAllRationales()">Show all rationales</button>
+<button onclick="hideAllRationales()">Hide rationales</button>
+<button onclick="resetQuiz()">Reset</button>
+<button class="teal" onclick="window.print()">Print / Save PDF</button>
+<button class="primary" onclick="document.getElementById('chapter-summary').scrollIntoView({behavior:'smooth', block:'start'})">Chapter Summary</button>
+</div>
+
+<div class="container" id="exam"></div>
+
+<div class="container" id="chapter-summary-container">
+  <div class="summary-card" id="chapter-summary">
+    <div class="summary-head">Chapter Summary</div>
+    <div class="summary-body">
+      <div class="summary-heading">Uploaded Review Chapter Review Summary</div>
+<div class="summary-text">1. One cycle per second is known as 1 hertz (Hz). High-frequency ultrasonic transducers of 6 to 10 MHz are used to image structures near the surface. Deeper structures require lower frequencies of 3.5 to 5 MHz. Axial resolution improves with increasing frequency, and depth of penetration decreases with increasing frequency.</div>
+<div class="summary-text">2. Resistive index is the peak velocity minus the end-diastolic velocity over the peek systolic velocity. This is measured using the color flow Doppler with spectral display and is used to characterize renal artery stenosis, ureteral obstruction, and penile arterial insufficiency.</div>
+<div class="summary-text">3. By convention, the liver is used as a benchmark for echogenicity. By convention, the cephalad aspect of the structure is to the left of the image.</div>
+<div class="summary-text">4. Ultrasonography may produce injury due to mechanical effects caused by cavitation or by heat generation.</div>
+<div class="summary-text">5. With the exception of some indinavir stones, all renal and ureteral calculi may be detected by helical CT.</div>
+<div class="summary-text">6. The advantage of magnetic resonance imaging (MRI) is high-contrast resolution of soft tissue on T1-weighted images. Fluid has a low signal and appears dark on T1-weighted images; on T2-weighted images, fluid has a high signal and appears bright. Gadolinium increases the brightness of T1-weighted images. Hemorrhage within a cyst results in a high signal on T1-weighted images.</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Generated from CH04 Urologic Ultrasonography reviewer. Rationale/reference images appear only after opening rationale.</div>
+
+<script>
+const QUESTIONS = [{"id": "CH04_Q1", "year": "CH04 Urologic Ultrasonography", "number": "1", "stem": "The maximum excursion of a wave above and below the baseline is known as its:", "choices": [{"letter": "A", "text": "wavelength."}, {"letter": "B", "text": "frequency."}, {"letter": "C", "text": "period."}, {"letter": "D", "text": "cycle."}, {"letter": "E", "text": "amplitude."}], "answer": "E", "rationale": ". Amplitude.\nUploaded Review rationale\nAmplitude. In ultrasound physics it is crucial to understand the concept of amplitude. The amplitude of an ultrasound wave represents its relative energy state, and it is the amplitude of the returning sound wave that determines the pixel brightness to be displayed on a monitor during real-time gray-scale imaging.\nUploaded Source rationale\nThe uploaded source defines amplitude as the maximal positive or negative excursion from baseline and links amplitude to pixel brightness in gray-scale ultrasound. (Uploaded CH04 source: 42 / PDF p. 3, Physical Principles - amplitude; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 42 / PDF p. 3. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q1_docx_image_0001.png"]}, {"id": "CH04_Q2", "year": "CH04 Urologic Ultrasonography", "number": "2", "stem": "The artifact that occurs when an ultrasound wave strikes an interface at a critical angle and is refracted with limited reflection is:", "choices": [{"letter": "A", "text": "reverberation artifact."}, {"letter": "B", "text": "increased through-transmission artifact."}, {"letter": "C", "text": "edging artifact."}, {"letter": "D", "text": "comet-tail artifact."}, {"letter": "E", "text": "aliasing artifact."}], "answer": "C", "rationale": ". Edging artifact.\nUploaded Review rationale\nEdging artifact. Echo reflection is the primary mechanism whereby sound waves are returned to a transducer. It is important to understand how the angle of insonation affects the reflection and refraction of sound waves. There is a critical angle at which waves will travel along an interface rather than being returned to the probe. When this angle is encountered, it provides a dark or hypoechoic “shadow” called an “edging artifact.” A reverberation artifact is one caused by multiple transits of a sound wave between the transducer and the reflecting object. Increased through- transmission artifact is caused by decreased attenuation of sound waves as they travel through a fluid-filled structure. Comet-tail artifact is seen as the result of the interaction between sound waves and fluid and gas filled structures such as the bowel. Aliasing artifact is seen with Doppler ultrasonography.\nUploaded Source rationale\nThe source describes a critical angle where the wave is refracted without significant reflection; the same page labels this as a critical-angle edging artifact. (Uploaded CH04 source: 45 / PDF p. 6, Artifacts - edging artifact; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 45 / PDF p. 6. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q2_docx_image_0002.png"]}, {"id": "CH04_Q3", "year": "CH04 Urologic Ultrasonography", "number": "3", "stem": "Which ultrasound mode allows for detection and characterization of the velocity and direction of motion?", "choices": [{"letter": "A", "text": "Harmonic scanning"}, {"letter": "B", "text": "Color Doppler"}, {"letter": "C", "text": "Power Doppler"}, {"letter": "D", "text": "Spatial compounding"}, {"letter": "E", "text": "Gray-scale ultrasonography"}], "answer": "B", "rationale": ". Color Doppler.\nUploaded Review rationale\nColor Doppler. Doppler ultrasonography is important for evaluating motion and flow. The critical difference between color Doppler and power Doppler is that color Doppler is able to evaluate both flow velocity and direction. Power Doppler evaluates integrated amplitude of the returning sound waves. Although gray- scale ultrasonography does permit the evaluation of motion, it does not permit the characterization of velocity or direction. Harmonic scanning and spatial compounding are modes that allow the selective evaluation or combination of reflected frequencies in ways that improve image quality.\nUploaded Source rationale\nThe uploaded source states that color Doppler evaluates both velocity and direction of motion, distinguishing it from power Doppler. (Uploaded CH04 source: 45 / PDF p. 6, Doppler Ultrasound; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 45 / PDF p. 6. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q3_docx_image_0003.png"]}, {"id": "CH04_Q4", "year": "CH04 Urologic Ultrasonography", "number": "4", "stem": "If the kidney is less echogenic than the liver, the kidney is described as:", "choices": [{"letter": "A", "text": "hyperechoic."}, {"letter": "B", "text": "hypoechoic."}, {"letter": "C", "text": "isoechoic."}, {"letter": "D", "text": "anechoic."}, {"letter": "E", "text": "echogenic."}], "answer": "B", "rationale": ". Hypoechoic.\nUploaded Review rationale\nHypoechoic. In describing ultrasound images, it is important to use correct terminology. Descriptive terms involving echogenicity are relative terms. A hyperechoic or hypoechoic structure is being described in relation to the echogenicity of a reference standard. In most cases the reference standard is the liver. In the adult the normal kidney is hypoechoic relative to the normal liver in approximately 75% of patients.\nUploaded Source rationale\nThe source uses the liver as the echogenicity benchmark and defines hypoechoic as darker than the reference tissue. (Uploaded CH04 source: 50 / PDF p. 11, Documentation and Image Storage - nomenclature; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 50 / PDF p. 11. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q4_docx_image_0004.png"]}, {"id": "CH04_Q5", "year": "CH04 Urologic Ultrasonography", "number": "5", "stem": "The sonographic hallmark of testicular torsion is:", "choices": [{"letter": "A", "text": "the “blue dot” sign."}, {"letter": "B", "text": "epididymal edema."}, {"letter": "C", "text": "paratesticular fluid."}, {"letter": "D", "text": "increased epididymal blood flow."}, {"letter": "E", "text": "absence of intratesticular blood flow."}], "answer": "E", "rationale": ". Absence of intratesticular blood flow.\nUploaded Review rationale\nAbsence of intratesticular blood flow. The absence of intratesticular blood flow is the classic sonographic finding in testicular torsion. However, there are many documented cases of some preserved intratesticular blood flow even in cases with significant torsion. Therefore testicular torsion remains a clinical diagnosis. Epididymal edema, paratesticular fluid, and increased epididymal blood flow may be seen with testicular torsion but may also be seen with other clinical conditions. The blue dot sign is a classic physical finding in torsion of the appendix testis.\nUploaded Source rationale\nThe uploaded source explicitly identifies absence of intratesticular blood flow as the hallmark of testicular torsion. (Uploaded CH04 source: 58 / PDF p. 19, Scrotal ultrasound - limitations; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 58 / PDF p. 19. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q5_docx_image_0005.png"]}, {"id": "CH04_Q6", "year": "CH04 Urologic Ultrasonography", "number": "6", "stem": "Ultrasound waves are examples of:", "choices": [{"letter": "A", "text": "radio waves."}, {"letter": "B", "text": "mechanical waves."}, {"letter": "C", "text": "electromagnetic waves."}, {"letter": "D", "text": "ionizing radiation."}, {"letter": "E", "text": "light waves."}], "answer": "B", "rationale": ". Mechanical waves: Mechanical waves are represented graphically as a sine wave alternating between a positive and negative direction from the baseline.\nUploaded Review rationale\nMechanical waves: Mechanical waves are represented graphically as a sine wave alternating between a positive and negative direction from the baseline. Sound waves as they propagate through human tissue produce areas of returning compression and rarefaction.\nUploaded Source rationale\nThe source explains that piezoelectric crystal motion creates a longitudinal mechanical wave transmitted into tissue. (Uploaded CH04 source: 41 / PDF p. 2, Physical Principles; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 41 / PDF p. 2. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q6_docx_image_0006.png"]}, {"id": "CH04_Q7", "year": "CH04 Urologic Ultrasonography", "number": "7", "stem": "The most important determinant of axial resolution is:", "choices": [{"letter": "A", "text": "impedance."}, {"letter": "B", "text": "speed of propagation."}, {"letter": "C", "text": "acoustic power."}, {"letter": "D", "text": "frequency."}, {"letter": "E", "text": "number of foci."}], "answer": "D", "rationale": ". Frequency: Axial resolution is directly dependent on the frequency of sound waves.\nUploaded Review rationale\nFrequency: Axial resolution is directly dependent on the frequency of sound waves. The higher the sound wave’s frequency is, the better the axial resolution.\nUploaded Source rationale\nThe source states that axial resolution depends directly on frequency and improves as frequency increases. (Uploaded CH04 source: 42 / PDF p. 3, Resolution; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 42 / PDF p. 3. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q7_docx_image_0007.png"]}, {"id": "CH04_Q8", "year": "CH04 Urologic Ultrasonography", "number": "8", "stem": "Increasing frequency results in a loss of:", "choices": [{"letter": "A", "text": "absorption."}, {"letter": "B", "text": "axial resolution."}, {"letter": "C", "text": "lateral resolution."}, {"letter": "D", "text": "depth of penetration."}, {"letter": "E", "text": "mechanical index."}], "answer": "D", "rationale": ". Depth of penetration: The optimal ultrasound image requires tradeoffs between resolution and depth of penetration.\nUploaded Review rationale\nDepth of penetration: The optimal ultrasound image requires tradeoffs between resolution and depth of penetration. High- frequency transducers of 6 to 10 MHz may be used to image structures near the surface of the body (e.g., testis, pediatric kidney) with excellent resolution. However, deeper structures (e.g., right kidney, bladder) require lower frequencies of 3.5 to 5 MHz to penetrate. Such images will have poorer axial resolution.\nUploaded Source rationale\nThe source summarizes the trade-off: higher frequency improves axial resolution but decreases penetration depth. (Uploaded CH04 source: 65 / PDF p. 26, Key Points; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 65 / PDF p. 26. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q8_docx_image_0008.png"]}, {"id": "CH04_Q9", "year": "CH04 Urologic Ultrasonography", "number": "9", "stem": "When sound waves encounter the interface between two tissues with large differences in impedance, the waves are:", "choices": [{"letter": "A", "text": "increased in frequency."}, {"letter": "B", "text": "decreased in frequency."}, {"letter": "C", "text": "reflected."}, {"letter": "D", "text": "refracted."}, {"letter": "E", "text": "reverberated."}], "answer": "C", "rationale": ". Reflected: The shape and size of the object and the angle at which the advancing wave strikes the object are critical determinants of the amount of energy reflected.\nUploaded Review rationale\nReflected: The shape and size of the object and the angle at which the advancing wave strikes the object are critical determinants of the amount of energy reflected. The amount of energy reflected from an interface is also influenced by the impedance of the two tissues at the interface. Impedance is a property that is influenced by tissue stiffness and density. It is the difference in impedance that allows an appreciation of interfaces between different types of tissue.\nUploaded Source rationale\nThe source explains that reflection occurs at interfaces between unlike tissues and is influenced by impedance differences. (Uploaded CH04 source: 43 / PDF p. 4, Mechanisms of Attenuation; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 43 / PDF p. 4. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q9_docx_image_0009.png"]}, {"id": "CH04_Q10", "year": "CH04 Urologic Ultrasonography", "number": "10", "stem": "When a tissue appears darker than the surrounding tissue on ultrasound it is said to be relatively:", "choices": [{"letter": "A", "text": "hypoechoic."}, {"letter": "B", "text": "hyperechoic."}, {"letter": "C", "text": "hypodense."}, {"letter": "D", "text": "isoechoic"}, {"letter": "E", "text": "anechoic."}], "answer": "A", "rationale": ". Hypoechoic: The liver is usually used as a benchmark for echogenicity.\nUploaded Review rationale\nHypoechoic: The liver is usually used as a benchmark for echogenicity. A hypoechoic area is described as “darker” on B- mode ultrasound.\nUploaded Source rationale\nThe uploaded source defines a hypoechoic structure as darker than surrounding tissues. (Uploaded CH04 source: 50 / PDF p. 11, Nomenclature for ultrasound images; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 50 / PDF p. 11. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q10_docx_image_0010.png"]}, {"id": "CH04_Q11", "year": "CH04 Urologic Ultrasonography", "number": "11", "stem": "The focal zone represents the area of best:", "choices": [{"letter": "A", "text": "lateral resolution."}, {"letter": "B", "text": "axial resolution."}, {"letter": "C", "text": "echogenicity."}, {"letter": "D", "text": "blood flow."}, {"letter": "E", "text": "tissue penetration."}], "answer": "A", "rationale": ". Lateral resolution: Lateral resolution refers to the ability to identify separately objects that are equidistant from the transducer.\nUploaded Review rationale\nLateral resolution: Lateral resolution refers to the ability to identify separately objects that are equidistant from the transducer. Lateral resolution is a function of the focused width of the ultrasound beam and is a characteristic of the transducer. The location of the narrowest beam width can be adjusted by the user. The more focused the beam is, the better the lateral resolution at that location. Thus image quality can be enhanced by locating the narrowest beam width (focus or focal zone) at the depth of the object or tissue of interest\nUploaded Source rationale\nThe source explains that lateral resolution depends on beam width and improves at the focus/focal zone. (Uploaded CH04 source: 42 / PDF p. 3, Resolution; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 42 / PDF p. 3. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q11_docx_image_0011.png"]}, {"id": "CH04_Q12", "year": "CH04 Urologic Ultrasonography", "number": "12", "stem": "Increasing the gain has the effect of:", "choices": [{"letter": "A", "text": "increasing amplitude of the sound waves."}, {"letter": "B", "text": "increasing acoustic power."}, {"letter": "C", "text": "increasing thermal index."}, {"letter": "D", "text": "increasing mechanical index."}, {"letter": "E", "text": "increasing transducer sensitivity."}], "answer": "E", "rationale": ". Increasing transducer sensitivity: The gain control on the console of the ultrasound machine permits the user to increase or decrease the sensitivity of the transducer to reflected sound waves.\nUploaded Review rationale\nIncreasing transducer sensitivity: The gain control on the console of the ultrasound machine permits the user to increase or decrease the sensitivity of the transducer to reflected sound waves.\nUploaded Source rationale\nThe uploaded source supports that gain is an adjustable imaging control, but it does not directly state the older review wording that increasing gain increases transducer sensitivity. (Uploaded CH04 source: 51-52 / PDF p. 12-13, Renal ultrasound technique; support level: PARTIAL.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 51-52 / PDF p. 12-13. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q12_docx_image_0012.png"]}, {"id": "CH04_Q13", "year": "CH04 Urologic Ultrasonography", "number": "13", "stem": "One way to improve the visualization of deep structures is to:", "choices": [{"letter": "A", "text": "increase the frequency."}, {"letter": "B", "text": "decrease the frequency."}, {"letter": "C", "text": "increase the wave velocity."}, {"letter": "D", "text": "decrease the gain."}, {"letter": "E", "text": "employ Doppler flow."}], "answer": "B", "rationale": ". Decrease the frequency: The optimal ultrasound image requires trade-offs between resolution and depth of penetration.\nUploaded Review rationale\nDecrease the frequency: The optimal ultrasound image requires trade-offs between resolution and depth of penetration. High- frequency transducers of 6 to 10 MHz may be used to image structures near the surface of the body (e.g., testis, pediatric kidney), with excellent resolution. However, deeper structures (e.g., right kidney, bladder) require lower frequencies of 3.5 to 5 MHz to penetrate. Such images will have poorer axial resolution.\nUploaded Source rationale\nThe source shows that low-frequency waves penetrate more deeply, so decreasing frequency improves visualization of deeper structures. (Uploaded CH04 source: 44 / PDF p. 5, Frequency and tissue penetration; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 44 / PDF p. 5. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q13_docx_image_0013.png"]}, {"id": "CH04_Q14", "year": "CH04 Urologic Ultrasonography", "number": "14", "stem": "The best frequency for performing external renal ultrasound in most adults is:", "choices": [{"letter": "A", "text": "3.5 to 5 MHz."}, {"letter": "B", "text": "6 to 7 MHz."}, {"letter": "C", "text": "7.5 to 8.4 MHz."}, {"letter": "D", "text": "8.5 to 9.9 MHz."}, {"letter": "E", "text": "None of the above."}], "answer": "A", "rationale": ". 3.\nUploaded Review rationale\n3.5 to 5 MHz: Deeper structures (e.g., right kidney, bladder) require lower frequencies of 3.5 to 5 MHz to penetrate.\nUploaded Source rationale\nThe uploaded source gives the usual renal ultrasound transducer frequency as 3.5 to 5.0 MHz. (Uploaded CH04 source: 51 / PDF p. 12, Renal Ultrasound - technique; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 51 / PDF p. 12. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q14_docx_image_0014.png"]}, {"id": "CH04_Q15", "year": "CH04 Urologic Ultrasonography", "number": "15", "stem": "A simple cyst of the kidney would not display which of the following characteristics?", "choices": [{"letter": "A", "text": "Bright back wall"}, {"letter": "B", "text": "Increased through transmission"}, {"letter": "C", "text": "Anechoic interior"}, {"letter": "D", "text": "Edging artifact"}, {"letter": "E", "text": "Hyperechoic internal nodule"}], "answer": "E", "rationale": ". Hyperechoic internal nodule: A simple cyst is an example of a structure that is well circumscribed, with an anechoic interior and through transmission.\nUploaded Review rationale\nHyperechoic internal nodule: A simple cyst is an example of a structure that is well circumscribed, with an anechoic interior and through transmission.\nUploaded Source rationale\nThe uploaded source identifies a simple cyst as having an anechoic interior; the through-transmission artifact is also explained in the artifacts section. (Uploaded CH04 source: 50 / PDF p. 11, Ultrasound nomenclature; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 50 / PDF p. 11. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q15_docx_image_0015.png"]}, {"id": "CH04_Q16", "year": "CH04 Urologic Ultrasonography", "number": "16", "stem": "Which of the following is correct?", "choices": [{"letter": "A", "text": "Measuring bladder volume requires three-dimensional scanning."}, {"letter": "B", "text": "A nearly empty bladder is desirable for bladder scanning."}, {"letter": "C", "text": "A curved array transducer is preferred for bladder ultrasound in most patients."}, {"letter": "D", "text": "Ureteroceles are usually poorly visualized because the membrane is thin."}, {"letter": "E", "text": "Bladder ultrasound is a sensitive screening exam for suspected bladder tumors."}], "answer": "C", "rationale": ". A curved array transducer is preferred for bladder ultrasound in most patients: A curved array transducer is of lower frequency (3.\nUploaded Review rationale\nA curved array transducer is preferred for bladder ultrasound in most patients: A curved array transducer is of lower frequency (3.5–6 MHz) and provides greater depth of penetration but with less axial resolution. It is most often the transducer of choice for imaging the kidney and urinary bladder.\nUploaded Source rationale\nThe source states that a curved array 3.5-5 MHz transducer is most commonly used for transabdominal pelvic/bladder ultrasound. (Uploaded CH04 source: 53 / PDF p. 14, Transabdominal pelvic ultrasound; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 53 / PDF p. 14. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q16_docx_image_0016.png"]}, {"id": "CH04_Q17", "year": "CH04 Urologic Ultrasonography", "number": "17", "stem": "Which of the following are evaluable by transabdominal bladder ultrasound?", "choices": [{"letter": "A", "text": "Urine volume"}, {"letter": "B", "text": "Bladder wall characteristics"}, {"letter": "C", "text": "Stones or diverticulum"}, {"letter": "D", "text": "Dilated ureters"}, {"letter": "E", "text": "All of the above"}], "answer": "E", "rationale": ". All of the above: Urine volume, bladder wall characteristics, the presence of calculi or diverticulum, and the presence of dilated ureters just outside the bladder are all evaluable by transabdominal bladder ultrasound.\nUploaded Review rationale\nAll of the above: Urine volume, bladder wall characteristics, the presence of calculi or diverticulum, and the presence of dilated ureters just outside the bladder are all evaluable by transabdominal bladder ultrasound.\nUploaded Source rationale\nThe source lists bladder volume, bladder wall, ureteral obstruction/ureteral jets, stones/tumors, and surrounding structures as evaluable by transabdominal bladder ultrasound. (Uploaded CH04 source: 54 / PDF p. 15, Transabdominal pelvic ultrasound - indications and normal findings; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 54 / PDF p. 15. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q17_docx_image_0017.png"]}, {"id": "CH04_Q18", "year": "CH04 Urologic Ultrasonography", "number": "18", "stem": "Scrotal ultrasound for the evaluation of possible testicular torsion may include all of the following but must include:", "choices": [{"letter": "A", "text": "B-mode ultrasound."}, {"letter": "B", "text": "multiple scrotal views."}, {"letter": "C", "text": "Doppler flow studies."}, {"letter": "D", "text": "simultaneous bilateral views."}, {"letter": "E", "text": "harmonic scanning."}], "answer": "C", "rationale": ". Doppler flow studies: Caution should be used when interpreting Doppler flow studies in the evaluation of suspected testicular torsion.\nUploaded Review rationale\nDoppler flow studies: Caution should be used when interpreting Doppler flow studies in the evaluation of suspected testicular torsion. The hallmark of testicular torsion is the absence of intratesticular blood flow. Paratesticular flow in epididymal collaterals may appear within hours of torsion. Comparison with the contralateral testis should be performed to ensure that the technical attributes of the study are adequate to demonstrate intratesticular blood flow.\nUploaded Source rationale\nThe source emphasizes Doppler flow assessment in suspected torsion and identifies absence of intratesticular flow as the hallmark finding. (Uploaded CH04 source: 58 / PDF p. 19, Scrotal ultrasound - limitations; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 58 / PDF p. 19. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q18_docx_image_0018.png"]}, {"id": "CH04_Q19", "year": "CH04 Urologic Ultrasonography", "number": "19", "stem": "The most important limitation of ultrasound in attempting to characterize complex renal cysts as benign or malignant is:", "choices": [{"letter": "A", "text": "refraction."}, {"letter": "B", "text": "inability to evaluate enhancement."}, {"letter": "C", "text": "lack of axial resolution."}, {"letter": "D", "text": "increased through-transmission with artifact."}, {"letter": "E", "text": "reverberation artifact."}], "answer": "B", "rationale": ". Inability to evaluate enhancement: Unlike computed tomography (CT), currently ultrasound cannot evaluate enhancement.\nUploaded Review rationale\nInability to evaluate enhancement: Unlike computed tomography (CT), currently ultrasound cannot evaluate enhancement. Once it is approved by the US Food and Drug Administration (FDA) for this purpose, contrast-enhanced ultrasound will allow the detection of enhancement of renal masses by ultrasound.\nUploaded Source rationale\nNo direct uploaded source support found in the CH04 source. The uploaded chapter discusses contrast-enhanced ultrasound rather than directly supporting the older review statement that ultrasound cannot evaluate enhancement. (Uploaded CH04 source: No direct uploaded source match, Contrast-enhanced ultrasound / renal masses; support level: NOT FOUND.)\nUploaded Source screenshot\nNo direct uploaded source support found in uploaded CH04 source. No screenshot inserted.", "question_images": [], "rationale_images": []}, {"id": "CH04_Q20", "year": "CH04 Urologic Ultrasonography", "number": "20", "stem": "A complete transrectal ultrasound of the prostate should include an evaluation of:", "choices": [{"letter": "A", "text": "rectal wall."}, {"letter": "B", "text": "seminal vesicles and ejaculatory ducts."}, {"letter": "C", "text": "bladder."}, {"letter": "D", "text": "prostate."}, {"letter": "E", "text": "all of the above."}], "answer": "E", "rationale": ". All of the above: When evaluating the prostate, surrounding structures need to be assessed.\nUploaded Review rationale\nAll of the above: When evaluating the prostate, surrounding structures need to be assessed. Rectal lesions (including cancer), dilated seminal vesicles, and/or ejaculatory ducts as well as bladder pathology should all be evaluated for a complete examination.\nUploaded Source rationale\nThe source directly supports prostate, seminal-vesicle, and rectal-wall evaluation during TRUS; it does not list the bladder in the same complete-exam statement. (Uploaded CH04 source: 61-62 / PDF p. 22-23, Transrectal ultrasonography of prostate - technique; support level: PARTIAL.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 61-62 / PDF p. 22-23. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q20_docx_image_0019.png"]}, {"id": "CH04_Q21", "year": "CH04 Urologic Ultrasonography", "number": "21", "stem": "Which of the following would not typically be visible in a sagittal midline prostate ultrasound?", "choices": [{"letter": "A", "text": "Middle lobe of the prostate"}, {"letter": "B", "text": "Central zone"}, {"letter": "C", "text": "Ejaculatory duct"}, {"letter": "D", "text": "Tip of right seminal vesicle"}, {"letter": "E", "text": "Apex of the prostate"}], "answer": "D", "rationale": ". Tip of right seminal vesicle: In a midline sagittal view the tips of the seminal vesicles are not normally visualized on ultrasound.\nUploaded Review rationale\nTip of right seminal vesicle: In a midline sagittal view the tips of the seminal vesicles are not normally visualized on ultrasound. An axial projection needs to be obtained to be able to measure the length of each seminal vesicle.\nUploaded Source rationale\nThe source supports that seminal vesicle evaluation is performed in the transverse plane, which is consistent with the right seminal vesicle tip not being a typical sagittal midline structure, but the exact negative statement is not present. (Uploaded CH04 source: 61 / PDF p. 22, TRUS technique; support level: PARTIAL.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 61 / PDF p. 22. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q21_docx_image_0020.png"]}, {"id": "CH04_Q22", "year": "CH04 Urologic Ultrasonography", "number": "22", "stem": "Characteristics of prostate cancer as demonstrated on transrectal ultrasound of the prostate may include:", "choices": [{"letter": "A", "text": "hypoechogenicity."}, {"letter": "B", "text": "hyperechogenicity."}, {"letter": "C", "text": "prostate asymmetry."}, {"letter": "D", "text": "increased vascularity."}, {"letter": "E", "text": "all of the above."}], "answer": "E", "rationale": ". All of the above: Although excellent resolution and tissue characteristics is possible with transrectal ultrasound a diagnosis of prostate cancer is not often able to be made with ultrasound alone.\nUploaded Review rationale\nAll of the above: Although excellent resolution and tissue characteristics is possible with transrectal ultrasound a diagnosis of prostate cancer is not often able to be made with ultrasound alone.\nUploaded Source rationale\nThe uploaded source supports hypoechoic and hypervascular prostate lesions, and illustrates prostate cancer on microultrasound; it does not directly list every review characteristic together. (Uploaded CH04 source: 46 and 63 / PDF p. 7 and 24, Power Doppler and microultrasound prostate lesions; support level: PARTIAL.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 46 and 63 / PDF p. 7 and 24. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q22_docx_image_0021.png"]}, {"id": "CH04_Q23", "year": "CH04 Urologic Ultrasonography", "number": "23", "stem": "The single most important determinant of patient safety in ultrasound utilization is:", "choices": [{"letter": "A", "text": "multifrequency probes."}, {"letter": "B", "text": "good documentation."}, {"letter": "C", "text": "an informed operator."}, {"letter": "D", "text": "periodic equipment inspection."}, {"letter": "E", "text": "Doppler capability."}], "answer": "C", "rationale": ". An informed operator: The ALARA (as low as reasonably achievable) principle is intended to limit the total energy imparted to the patient during an examination.\nUploaded Review rationale\nAn informed operator: The ALARA (as low as reasonably achievable) principle is intended to limit the total energy imparted to the patient during an examination. This can be accomplished by (1) keeping power outputs low, (2) using appropriate scanning modes, (3) limiting examination times, (4) adjusting focus and frequency, and (5) using the cine function during documentation. All of these are dependent upon an informed sonographer.\nUploaded Source rationale\nThe source explicitly states that the most important factor in ultrasound safety is the informed operator. (Uploaded CH04 source: 51 and 65 / PDF p. 12 and 26, Patient safety / key points; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 51 and 65 / PDF p. 12 and 26. Highlight indicates supporting text/region.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q23_docx_image_0022.png"]}, {"id": "CH04_Q24", "year": "CH04 Urologic Ultrasonography", "number": "24", "stem": "The disinfection level protocol required for transrectal ultrasound probes following needle biopsy is:", "choices": [{"letter": "A", "text": "low."}, {"letter": "B", "text": "moderate."}, {"letter": "C", "text": "high."}, {"letter": "D", "text": "critical."}, {"letter": "E", "text": "none of the above."}], "answer": "D", "rationale": ". Critical: Any time body fluids or tissues come in contact with an ultrasound transducer, critical or high-level disinfection protocols must be strictly adhered to.\nUploaded Review rationale\nCritical: Any time body fluids or tissues come in contact with an ultrasound transducer, critical or high-level disinfection protocols must be strictly adhered to.\nUploaded Source rationale\nNo direct uploaded source support found in the CH04 source for the disinfection-level classification of a transrectal ultrasound probe after needle biopsy. (Uploaded CH04 source: No direct uploaded source match, Not found in uploaded CH04 source; support level: NOT FOUND.)\nUploaded Source screenshot\nNo direct uploaded source support found in uploaded CH04 source. No screenshot inserted.", "question_images": [], "rationale_images": []}, {"id": "CH04_Q25", "year": "CH04 Urologic Ultrasonography", "number": "25", "stem": "For patient safety it is preferable to maximize and limit:", "choices": [{"letter": "A", "text": "acoustic power, exam duration."}, {"letter": "B", "text": "acoustic power, gain."}, {"letter": "C", "text": "gain, acoustic power."}, {"letter": "D", "text": "gain, use of cine function."}, {"letter": "E", "text": "images, description."}], "answer": "C", "rationale": ". Gain, acoustic power: Unlike gain, which refers to amplification of the acoustic signal returning to the transducer, acoustic power is the amount of acoustic energy applied to the tissue.\nUploaded Review rationale\nGain, acoustic power: Unlike gain, which refers to amplification of the acoustic signal returning to the transducer, acoustic power is the amount of acoustic energy applied to the tissue. The biologic effects of ultrasound in terms of power are in the milliwatt range. High levels generate heat and cavitation, which might result in tissue damage.\nUploaded Source rationale\nThe source distinguishes patient safety as limiting energy imparted to the patient; the review answer is consistent with maximizing gain rather than acoustic power. (Uploaded CH04 source: 51 / PDF p. 12, Patient Safety; support level: DIRECT.)\nUploaded Source screenshot\nScreenshot source: uploaded CH04 source, 51 / PDF p. 12. Highlight indicates supporting text/region.\nUploaded Review Chapter Review Summary\n1. One cycle per second is known as 1 hertz (Hz). High-frequency ultrasonic transducers of 6 to 10 MHz are used to image structures near the surface. Deeper structures require lower frequencies of 3.5 to 5 MHz. Axial resolution improves with increasing frequency, and depth of penetration decreases with increasing frequency.\n2. Resistive index is the peak velocity minus the end-diastolic velocity over the peek systolic velocity. This is measured using the color flow Doppler with spectral display and is used to characterize renal artery stenosis, ureteral obstruction, and penile arterial insufficiency.\n3. By convention, the liver is used as a benchmark for echogenicity. By convention, the cephalad aspect of the structure is to the left of the image.\n4. Ultrasonography may produce injury due to mechanical effects caused by cavitation or by heat generation.\n5. With the exception of some indinavir stones, all renal and ureteral calculi may be detected by helical CT.\n6. The advantage of magnetic resonance imaging (MRI) is high-contrast resolution of soft tissue on T1-weighted images. Fluid has a low signal and appears dark on T1-weighted images; on T2-weighted images, fluid has a high signal and appears bright. Gadolinium increases the brightness of T1-weighted images. Hemorrhage within a cyst results in a high signal on T1-weighted images.", "question_images": [], "rationale_images": ["ch04_ultrasound_quiz_assets/rationale_images/CH04_Urologic_Ultrasonography_Q25_docx_image_0023.png"]}];
+let answers = {};
+
+function escapeHtml(str) {
+    return String(str || "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+}
+
+function filteredQuestions() {
+    const s = document.getElementById("searchBox").value.toLowerCase().trim();
+    return QUESTIONS.filter(q => {
+        const haystack = [q.year, q.number, q.stem, q.rationale, ...(q.choices||[]).map(c=>c.text)].join(" ").toLowerCase();
+        return !s || haystack.includes(s);
+    });
+}
+
+function questionImagesHTML(q) {
+    if (!q.question_images || !q.question_images.length) return "";
+    return `<div class="question-images">${q.question_images.map((src,i)=>`
+        <div class="qimg-wrap"><a href="${src}" target="_blank"><img class="qimg" src="${src}" alt="Question image ${i+1}"></a></div>
+    `).join("")}</div>`;
+}
+
+function rationaleImagesHTML(q) {
+    if (!q.rationale_images || !q.rationale_images.length) return "";
+    return `<div class="ref-panel">
+        <div class="ref-title">Reference Screenshot(s) Inside Rationale</div>
+        <div class="rationale-images">${q.rationale_images.map((src,i)=>`
+            <div class="rimg-wrap"><a href="${src}" target="_blank"><img class="rimg" src="${src}" alt="Reference image ${i+1}"></a></div>
+        `).join("")}</div>
+    </div>`;
+}
+
+function render() {
+    const exam = document.getElementById("exam");
+    const qs = filteredQuestions();
+    exam.innerHTML = "";
+
+    qs.forEach((q,idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.id = "card_" + q.id;
+
+        let choicesHtml = "";
+        if (q.choices && q.choices.length) {
+            choicesHtml = q.choices.map(c => {
+                let cls = "choice";
+                if (answers[q.id]) {
+                    if (c.letter === q.answer) cls += " correct";
+                    else if (answers[q.id] === c.letter) cls += " wrong";
+                }
+                return `<label class="${cls}">
+                    <input type="radio" name="${q.id}" value="${c.letter}" ${answers[q.id]===c.letter ? "checked" : ""} onchange="selectAnswer('${q.id}','${c.letter}')">
+                    <b>${c.letter}.</b> ${escapeHtml(c.text)}
+                </label>`;
+            }).join("");
+        } else {
+            choicesHtml = `<div class="choice"><b>Choices not parsed cleanly.</b> Review original block in rationale.</div>`;
+        }
+
+        const answerDisplay = answers[q.id] ? "block" : "none";
+
+        card.innerHTML = `
+            <div class="card-head">
+                <div class="meta">${idx+1}. Question ${escapeHtml(q.number)}
+                    <span class="badge">${q.question_images.length} question image(s)</span>
+                    <span class="badge">${q.rationale_images.length} reference screenshot(s)</span>
+                </div>
+                <div class="small">${escapeHtml(q.id)}</div>
+            </div>
+            <div class="card-body">
+                <div class="stem">${escapeHtml(q.stem)}</div>
+                ${questionImagesHTML(q)}
+                <div class="choices">${choicesHtml}</div>
+
+                <div class="answer-box" id="answer_${q.id}" style="display:${answerDisplay}">
+                    <b>Correct answer:</b> ${escapeHtml(q.answer || "Not detected")}
+                </div>
+
+                <button onclick="toggleRationale('${q.id}')">Show / Hide rationale</button>
+
+                <div class="rationale" id="rat_${q.id}">
+                    <div class="rat-section"><b>Rationale:</b>\n\n${escapeHtml(q.rationale || "No rationale extracted.")}</div>
+                    ${rationaleImagesHTML(q)}
+                </div>
+            </div>
+        `;
+        exam.appendChild(card);
+    });
+
+    updateStats();
+}
+
+function selectAnswer(qid,letter) {
+    answers[qid] = letter;
+    localStorage.setItem("ch04_ultrasound_quiz_answers_v1", JSON.stringify(answers));
+    render();
+
+    const rat = document.getElementById("rat_" + qid);
+    if (rat) rat.style.display = "block";
+}
+
+function updateStats() {
+    const qs = filteredQuestions();
+    const answered = qs.filter(q => answers[q.id]).length;
+    const correct = qs.filter(q => q.answer && answers[q.id] === q.answer).length;
+    const pct = answered ? Math.round((correct/answered)*100) : 0;
+    document.getElementById("stats").textContent =
+        `Visible: ${qs.length} / ${QUESTIONS.length} | Answered: ${answered} | Correct: ${correct} | Score: ${pct}%`;
+}
+
+function toggleRationale(qid) {
+    const el = document.getElementById("rat_" + qid);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function showAllRationales() {
+    document.querySelectorAll(".rationale").forEach(e => e.style.display = "block");
+}
+
+function hideAllRationales() {
+    document.querySelectorAll(".rationale").forEach(e => e.style.display = "none");
+}
+
+function resetQuiz() {
+    if (!confirm("Reset all answers?")) return;
+    answers = {};
+    localStorage.removeItem("ch04_ultrasound_quiz_answers_v1");
+    render();
+}
+
+function scrollToUnanswered() {
+    const next = filteredQuestions().find(q => !answers[q.id]);
+    if (next) document.getElementById("card_" + next.id).scrollIntoView({behavior:"smooth", block:"start"});
+    else alert("All visible questions answered.");
+}
+
+function loadSaved() {
+    try { answers = JSON.parse(localStorage.getItem("ch04_ultrasound_quiz_answers_v1") || "{}"); }
+    catch { answers = {}; }
+}
+
+loadSaved();
+render();
+</script>
+</body>
+</html>
